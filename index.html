@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB 素材参考包 - 2026-03-10</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #fff;
+      --line: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --brand: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--text); background: var(--bg); }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 18px; }
+    .hero { background: linear-gradient(120deg, #0f766e, #115e59); color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; opacity: .95; }
+    .meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+    .meta span { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 5px 10px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .toolbar input { flex: 1; min-width: 250px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .toolbar a { text-decoration: none; color: #111827; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .video-wrap { background: #000; aspect-ratio: 9 / 16; }
+    video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .body { padding: 10px 12px 12px; }
+    .title { margin: 0 0 4px; font-size: 16px; }
+    .line { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+    .tag { display: inline-block; background: #ecfeff; color: #0f766e; border: 1px solid #99f6e4; border-radius: 999px; padding: 3px 8px; font-size: 12px; margin-bottom: 8px; }
+    ul { margin: 0; padding-left: 16px; color: #334155; font-size: 13px; }
+    li { margin: 4px 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn { text-decoration: none; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; color: #111827; }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>FB 视频素材参考包（10 条）</h1>
+      <p>同类产品 / 新品牌风格 / 视频素材 / 存活 >14 天 / 当前 active（检查日期 2026-03-10）</p>
+      <div class="meta">
+        <span>样本数：10</span>
+        <span>全部视频：9:16</span>
+        <span>平均时长：105.4s</span>
+        <span>检查日：2026-03-10</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="q" placeholder="搜索品牌、ad id、关键词（bloating / lymphatic 等）" />
+      <a href="analysis_report_zh_20260310.md" target="_blank">分析报告</a>
+      <a href="sample_index_20260310.csv" target="_blank">样本 CSV</a>
+      <a href="video_links_20260310.txt" target="_blank">链接清单</a>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+  <script>
+    const data = [
+      {brand:'Serene Herbs', adId:'1826597971330365', startDate:'2026-01-27', survival:42, duration:86.2, angle:'soursop bitters + gut/energy', video:'videos/1826597971330365.mp4', fb:'https://www.facebook.com/ads/library?id=1826597971330365'},
+      {brand:'Herbal Lane', adId:'767182369146146', startDate:'2026-01-21', survival:48, duration:105.1, angle:'parasite + bloating/craving + weight', video:'videos/767182369146146.mp4', fb:'https://www.facebook.com/ads/library?id=767182369146146'},
+      {brand:'Nutralis', adId:'802077735886458', startDate:'2025-09-26', survival:165, duration:144.0, angle:'parasite cleanse + eczema/skin', video:'videos/802077735886458.mp4', fb:'https://www.facebook.com/ads/library?id=802077735886458'},
+      {brand:'True Nutra Plus', adId:'1656158469073111', startDate:'2026-01-12', survival:57, duration:261.3, angle:'lymphatic drainage + anti-bloat', video:'videos/1656158469073111.mp4', fb:'https://www.facebook.com/ads/library?id=1656158469073111'},
+      {brand:'Bloomèa', adId:'2336878200091271', startDate:'2026-01-15', survival:54, duration:59.2, angle:'milk thistle + liver support', video:'videos/2336878200091271.mp4', fb:'https://www.facebook.com/ads/library?id=2336878200091271'},
+      {brand:'SuperBonsai', adId:'3122208654623456', startDate:'2025-11-06', survival:124, duration:65.3, angle:'liver support drops', video:'videos/3122208654623456.mp4', fb:'https://www.facebook.com/ads/library?id=3122208654623456'},
+      {brand:'ShopToplux', adId:'1471494001275984', startDate:'2026-02-18', survival:20, duration:82.8, angle:'10-in-1 herbal detox liquid', video:'videos/1471494001275984.mp4', fb:'https://www.facebook.com/ads/library?id=1471494001275984'},
+      {brand:'Organics Nature', adId:'1320110009197238', startDate:'2025-03-25', survival:350, duration:58.0, angle:'black seed oil + inflammation', video:'videos/1320110009197238.mp4', fb:'https://www.facebook.com/ads/library?id=1320110009197238'},
+      {brand:'Melissa Collins (Nutrively)', adId:'802291459494158', startDate:'2026-01-22', survival:47, duration:93.1, angle:'gut balance + daily wellness drops', video:'videos/802291459494158.mp4', fb:'https://www.facebook.com/ads/library?id=802291459494158'},
+      {brand:'The Lymphatic Health Journal', adId:'1846893302669046', startDate:'2026-02-23', survival:15, duration:99.0, angle:'lymphatic drainage + puffiness', video:'videos/1846893302669046.mp4', fb:'https://www.facebook.com/ads/library?id=1846893302669046'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+
+    function render(keyword='') {
+      const k = keyword.trim().toLowerCase();
+      const list = !k ? data : data.filter(x => (x.brand + ' ' + x.adId + ' ' + x.angle).toLowerCase().includes(k));
+      grid.innerHTML = list.map(x => `
+        <article class="card">
+          <div class="video-wrap"><video controls preload="metadata" playsinline src="${x.video}"></video></div>
+          <div class="body">
+            <h3 class="title">${x.brand}</h3>
+            <p class="line">Ad ID: ${x.adId}</p>
+            <div class="tag">${x.angle}</div>
+            <ul>
+              <li>开始投放：${x.startDate}</li>
+              <li>存活天数（到 2026-03-10）：${x.survival}</li>
+              <li>时长：${x.duration}s</li>
+              <li>状态：active</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="${x.video}" target="_blank">打开视频</a>
+              <a class="btn" href="${x.fb}" target="_blank">FB 素材库</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    q.addEventListener('input', e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
